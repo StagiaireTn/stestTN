@@ -1,0 +1,14 @@
+:root {
+  --couleur-primaire: #3b82f6;
+  --couleur-fond:     #0f172a;
+  --couleur-texte:    #f1f5f9;
+  --couleur-accent:   #38bdf8;
+  --rayon:            8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.6;
+}

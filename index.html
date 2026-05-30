@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon site</title>
+  <style>
+    :root {
+      --couleur-primaire: #3b82f6;
+      --couleur-fond:      #0f172a;
+      --couleur-fond-2:    #1e293b;
+      --couleur-texte:     #f1f5f9;
+      --couleur-texte-2:   #94a3b8;
+      --couleur-accent:    #38bdf8;
+      --rayon:             8px;
+      --largeur-max:       960px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background-color: var(--couleur-fond);
+      color: var(--couleur-texte);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* En-tête fixe */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      transition: background-color .3s ease, box-shadow .3s ease;
+    }
+    header.defile {
+      background-color: rgba(15, 23, 42, .85);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
+    }
+    nav {
+      max-width: var(--largeur-max);
+      margin: 0 auto;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: .5px;
+    }
+    .logo span { color: var(--couleur-accent); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul a {
+      color: var(--couleur-texte-2);
+      font-size: .95rem;
+      position: relative;
+      transition: color .2s ease;
+    }
+    nav ul a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background-color: var(--couleur-accent);
+      transition: width .25s ease;
+    }
+    nav ul a:hover,
+    nav ul a.actif {
+      color: var(--couleur-texte);
+    }
+    nav ul a:hover::after,
+    nav ul a.actif::after {
+      width: 100%;
+    }
+
+    /* Sections */
+    main section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 1.5rem 4rem;
+      max-width: var(--largeur-max);
+      margin: 0 auto;
+    }
+
+    /* Accueil */
+    #accueil {
+      position: relative;
+    }
+    #accueil::before {
+      content: "";
+      position: absolute;
+      top: 20%;
+      right: -10%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(56, 189, 248, .18), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .surtitre {
+      color: var(--couleur-accent);
+      font-size: .9rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    #accueil h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+    #accueil h1 .accent {
+      color: var(--couleur-primaire);
+    }
+    #accueil p {
+      color: var(--couleur-texte-2);
+      font-size: 1.15rem;
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+    .boutons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: .8rem 1.6rem;
+      border-radius: var(--rayon);
+      font-weight: 600;
+      font-size: .95rem;
+      transition: transform .15s ease, background-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-plein {
+      background-color: var(--couleur-primaire);
+      color: #fff;
+    }
+    .btn-plein:hover { background-color: var(--couleur-accent); }
+    .btn-vide {
+      border: 1px solid rgba(241, 245, 249, .2);
+      color: var(--couleur-texte);
+    }
+    .btn-vide:hover { border-color: var(--couleur-accent); }
+
+    /* Titres de section */
+    .titre-section {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+    .titre-section::before {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 4px;
+      background-color: var(--couleur-accent);
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+
+    /* À propos */
+    #apropos p {
+      color: var(--couleur-texte-2);
+      max-width: 620px;
+      margin-bottom: 1rem;
+    }
+    .cartes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .carte {
+      background-color: var(--couleur-fond-2);
+      padding: 1.6rem;
+      border-radius: var(--rayon);
+      border: 1px solid rgba(255, 255, 255, .04);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .carte:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, .3);
+    }
+    .carte h3 {
+      font-size: 1.1rem;
+      margin-bottom: .5rem;
+    }
+    .carte p {
+      color: var(--couleur-texte-2);
+      font-size: .95rem;
+      margin: 0;
+    }
+
+    /* Contact */
+    #contact .formulaire {
+      max-width: 520px;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .formulaire input,
+    .formulaire textarea {
+      width: 100%;
+      padding: .9rem 1rem;
+      background-color: var(--couleur-fond-2);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: var(--rayon);
+      color: var(--couleur-texte);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .formulaire input:focus,
+    .formulaire textarea:focus {
+      outline: none;
+      border-color: var(--couleur-accent);
+    }
+    .formulaire textarea { resize: vertical; min-height: 130px; }
+    #message-envoi {
+      color: var(--couleur-accent);
+      font-size: .95rem;
+      min-height: 1.4rem;
+    }
+
+    /* Pied de page */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--couleur-texte-2);
+      font-size: .9rem;
+    }
+
+    /* Apparition au défilement */
+    .reveler {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveler.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Tim<span>.</span></div>
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil">
+      <p class="surtitre">Bienvenue</p>
+      <h1>Une phrase d'accroche<br><span class="accent">qui présente ton site.</span></h1>
+      <p>Remplace ce texte par ta propre description. Une ou deux phrases suffisent pour dire qui tu es et ce que propose le site.</p>
+      <div class="boutons">
+        <a href="#contact" class="btn btn-plein">Me contacter</a>
+        <a href="#apropos" class="btn btn-vide">En savoir plus</a>
+      </div>
+    </section>
+
+    <section id="apropos" class="reveler">
+      <h2 class="titre-section">À propos</h2>
+      <p>Décris ici ton parcours, ton activité ou l'objet du site. Garde un paragraphe court et clair.</p>
+      <p>Tu peux ajouter un second paragraphe pour détailler un point précis.</p>
+      <div class="cartes">
+        <div class="carte">
+          <h3>Premier point</h3>
+          <p>Description courte du premier élément que tu veux mettre en avant.</p>
+        </div>
+        <div class="carte">
+          <h3>Deuxième point</h3>
+          <p>Description courte du deuxième élément.</p>
+        </div>
+        <div class="carte">
+          <h3>Troisième point</h3>
+          <p>Description courte du troisième élément.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveler">
+      <h2 class="titre-section">Contact</h2>
+      <p style="color: var(--couleur-texte-2); max-width: 520px;">Laisse un message via le formulaire ci-dessous.</p>
+      <div class="formulaire">
+        <input type="text" id="champ-nom" placeholder="Ton nom" autocomplete="name">
+        <input type="email" id="champ-email" placeholder="Ton adresse e-mail" autocomplete="email">
+        <textarea id="champ-message" placeholder="Ton message"></textarea>
+        <button class="btn btn-plein" id="bouton-envoi" style="align-self: flex-start; border: none; cursor: pointer;">Envoyer</button>
+        <p id="message-envoi"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="annee"></span> Ariirau. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Année automatique dans le pied de page
+      document.getElementById("annee").textContent = new Date().getFullYear();
+
+      // En-tête qui change au défilement
+      const entete = document.querySelector("header");
+      window.addEventListener("scroll", () => {
+        entete.classList.toggle("defile", window.scrollY > 20);
+      });
+
+      // Défilement fluide vers les sections
+      const liens = document.querySelectorAll('nav a[href^="#"]');
+      liens.forEach((lien) => {
+        lien.addEventListener("click", (e) => {
+          const cible = document.querySelector(lien.getAttribute("href"));
+          if (cible) {
+            e.preventDefault();
+            cible.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      // Lien actif selon la section visible
+      const sections = document.querySelectorAll("main section[id]");
+      const observateurNav = new IntersectionObserver(
+        (entrees) => {
+          entrees.forEach((entree) => {
+            if (entree.isIntersecting) {
+              const id = entree.target.getAttribute("id");
+              liens.forEach((lien) => {
+                lien.classList.toggle("actif", lien.getAttribute("href") === "#" + id);
+              });
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      sections.forEach((section) => observateurNav.observe(section));
+
+      // Apparition des sections au défilement
+      const observateurReveler = new IntersectionObserver(
+        (entrees, obs) => {
+          entrees.forEach((entree) => {
+            if (entree.isIntersecting) {
+              entree.target.classList.add("visible");
+              obs.unobserve(entree.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll(".reveler").forEach((el) => observateurReveler.observe(el));
+
+      // Formulaire de contact (validation simple, sans envoi réel)
+      const bouton = document.getElementById("bouton-envoi");
+      const retour = document.getElementById("message-envoi");
+      bouton.addEventListener("click", () => {
+        const nom = document.getElementById("champ-nom").value.trim();
+        const email = document.getElementById("champ-email").value.trim();
+        const message = document.getElementById("champ-message").value.trim();
+
+        if (!nom || !email || !message) {
+          retour.style.color = "#f87171";
+          retour.textContent = "Merci de remplir tous les champs.";
+          return;
+        }
+        retour.style.color = "var(--couleur-accent)";
+        retour.textContent = "Message prêt à être envoyé (aucun envoi réel n'est configuré).";
+      });
+    });
+  </script>
+</body>
+</html>
